@@ -110,7 +110,7 @@ if ($from) {
 $sold = $find(function ($p) { return !empty($p['soldOut']); });
 if ($sold) {
     $h = odelsarv_shortcode(array('vare' => $sold['id']));
-    check('Utsolgt: «Utsolgt nå» og grått bilde', strpos($h, 'Utsolgt nå') !== false && strpos($h, 'is-sold-out') !== false, $h);
+    check('Utsolgt: «Utsolgt nå», grått bilde og «Se varen» i stedet for kjøp', strpos($h, 'Utsolgt nå') !== false && strpos($h, 'is-sold-out') !== false && strpos($h, 'Se varen') !== false && strpos($h, 'Kjøp i Odelsarv') === false, $h);
 } else {
     echo "INFO ingen utsolgt vare i testutsalget nå\n";
 }

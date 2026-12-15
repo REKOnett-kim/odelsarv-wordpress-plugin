@@ -4,7 +4,7 @@ Tags: gård, lokalmat, butikk, odelsarv
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 
 Viser varene fra gårdens utsalg i Odelsarv på nettsiden din, alltid oppdatert. Kjøpet skjer i Odelsarv.

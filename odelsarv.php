@@ -20,7 +20,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('ODELSARV_VERSION', '0.1.0');
+define('ODELSARV_VERSION', '0.1.1');
 define('ODELSARV_DEFAULT_CATALOG', 'https://zktalamumjhxmtoweenq.supabase.co/functions/v1/public-catalog');
 define('ODELSARV_CACHE_SECONDS', 120);
 
@@ -89,6 +89,9 @@ function odelsarv_price_text(array $p) {
 }
 
 function odelsarv_button_text(array $p, $default) {
+    if (!empty($p['soldOut'])) {
+        return __('Se varen', 'odelsarv');
+    }
     if (!empty($p['askFirst'])) {
         return __('Send forespørsel', 'odelsarv');
     }

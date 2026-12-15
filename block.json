@@ -2,7 +2,7 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "odelsarv/varer",
-  "title": "Odelsarv",
+  "title": "Odelsarv varer",
   "category": "widgets",
   "icon": "store",
   "description": "Varene fra utsalget ditt i Odelsarv, alltid oppdatert.",
