@@ -3,7 +3,7 @@
  * Plugin Name: Odelsarv
  * Plugin URI:  https://odelsarv.no
  * Description: Viser varene fra gårdens utsalg i Odelsarv på nettsiden din, alltid oppdatert. Kjøpet skjer i Odelsarv.
- * Version:     0.1.0
+ * Version:     0.1.2
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author:      Odelsarv AS
@@ -20,7 +20,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('ODELSARV_VERSION', '0.1.1');
+define('ODELSARV_VERSION', '0.1.2');
 define('ODELSARV_DEFAULT_CATALOG', 'https://zktalamumjhxmtoweenq.supabase.co/functions/v1/public-catalog');
 define('ODELSARV_CACHE_SECONDS', 120);
 
