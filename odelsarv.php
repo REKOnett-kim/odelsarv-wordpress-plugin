@@ -30,6 +30,11 @@ function odelsarv_catalog_url() {
     return $url !== '' ? $url : ODELSARV_DEFAULT_CATALOG;
 }
 
+/** The app the fallback button opens: the test app when the site reads the test catalog. */
+function odelsarv_app_url() {
+    return strpos(odelsarv_catalog_url(), 'nbkhxaknwvjcodwqntnn') !== false ? 'https://odelsarv-test.expo.app' : 'https://odelsarv.app';
+}
+
 /** An id from an id or a pasted Odelsarv link («.../customer/outlet/<id>?productId=<id>»). */
 function odelsarv_pick_id($value, $kind = 'outlet') {
     $value = trim((string) $value);
@@ -145,7 +150,7 @@ function odelsarv_render(array $args) {
     }
     $data = odelsarv_fetch($query);
     if (!$data || empty($data['outlet'])) {
-        $fallback = 'https://odelsarv.app/customer/outlet/' . rawurlencode($outlet);
+        $fallback = odelsarv_app_url() . '/customer/outlet/' . rawurlencode($outlet);
         return '<p class="odelsarv odelsarv--fallback"><a class="odelsarv-button" href="' . esc_url($fallback) . '" rel="noopener">' . esc_html__('Se varene i Odelsarv', 'odelsarv') . '</a></p>';
     }
     $cards = '';
