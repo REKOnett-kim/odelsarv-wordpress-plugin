@@ -1,15 +1,20 @@
 <?php
 /**
- * Test run for the Odelsarv plugin without a WordPress install (#422, 15.12.2026).
- * Stubs the few WordPress functions the plugin uses, reads the real TEST catalog over the
- * network and checks what the shortcode prints.
+ * Test run for the Odelsarv plugin without a WordPress install.
+ * Stubs the few WordPress functions the plugin uses and checks what the shortcode prints.
+ * Reads tests/fixtures/outlet.json, so it needs no network. With --live it reads the real
+ * TEST catalog instead, to see that the plugin and public-catalog still agree.
  *
- *   php wordpress/odelsarv/tests/run.php            # checks
- *   php wordpress/odelsarv/tests/run.php out/       # checks and writes the HTML of each case
+ *   php tests/run.php            # checks
+ *   php tests/run.php out/       # checks and writes the HTML of each case
+ *   php tests/run.php --live     # the same checks against the Odelsarv test server
  */
+$args = array_slice($argv, 1);
+define('LIVE', in_array('--live', $args, true));
+$args = array_values(array_diff($args, array('--live')));
 define('ABSPATH', __DIR__);
 const TEST_CATALOG = 'https://nbkhxaknwvjcodwqntnn.supabase.co/functions/v1/public-catalog';
-const TEST_OUTLET = 'b1c67820-c139-4d55-aed4-a6ece7d7fd2c';
+define('TEST_OUTLET', LIVE ? 'b1c67820-c139-4d55-aed4-a6ece7d7fd2c' : '11111111-1111-4111-8111-111111111111');
 
 $GLOBALS['opt'] = array('odelsarv_catalog_url' => TEST_CATALOG);
 $GLOBALS['transients'] = array();
@@ -22,12 +27,34 @@ function set_transient($k, $v, $t) { $GLOBALS['transients'][$k] = $v; return tru
 function add_query_arg(array $q, $url) { return $url . (strpos($url, '?') === false ? '?' : '&') . http_build_query($q); }
 function wp_remote_get($url, $args = array()) {
     $GLOBALS['http']++;
+    if (!LIVE) return fixture_get($url);
     $ch = curl_init($url);
     curl_setopt_array($ch, array(CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20));
     $body = curl_exec($ch);
     $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     curl_close($ch);
     return $body === false ? new WP_Error() : array('code' => $code, 'body' => $body);
+}
+/** Answers as public-catalog does, from the fixture. */
+function fixture_get($url) {
+    $notFound = array('code' => 404, 'body' => '{"error":"Not found"}');
+    if (strpos($url, TEST_CATALOG . '?') !== 0) return $notFound;
+    $data = json_decode(file_get_contents(__DIR__ . '/fixtures/outlet.json'), true);
+    parse_str((string) parse_url($url, PHP_URL_QUERY), $q);
+    if (isset($q['product'])) {
+        foreach ($data['products'] as $p) {
+            if ($p['id'] === $q['product']) {
+                return array('code' => 200, 'body' => json_encode(array('version' => $data['version'], 'product' => $p, 'outlets' => array($data['outlet']))));
+            }
+        }
+        return $notFound;
+    }
+    if (!isset($q['outlet']) || $q['outlet'] !== $data['outlet']['id']) return $notFound;
+    if (!empty($q['category'])) {
+        $data['products'] = array_values(array_filter($data['products'], function ($p) use ($q) { return $p['category'] === $q['category']; }));
+    }
+    $data['products'] = array_slice($data['products'], 0, isset($q['limit']) ? (int) $q['limit'] : 100);
+    return array('code' => 200, 'body' => json_encode($data));
 }
 class WP_Error {}
 function is_wp_error($x) { return $x instanceof WP_Error; }
@@ -47,9 +74,9 @@ function add_action() {}
 function add_shortcode() {}
 function register_block_type() {}
 
-require dirname(__DIR__) . '/odelsarv.php';
+require dirname(__DIR__) . '/odelsarv/odelsarv.php';
 
-$out = isset($argv[1]) ? rtrim($argv[1], '/') : '';
+$out = isset($args[0]) ? rtrim($args[0], '/') : '';
 if ($out !== '' && !is_dir($out)) mkdir($out, 0777, true);
 $fail = 0; $n = 0;
 function check($name, $ok, $html = '') {
@@ -62,7 +89,8 @@ function check($name, $ok, $html = '') {
 function cards($h) { return substr_count($h, '<article class="odelsarv-card'); }
 
 // The catalog itself, so the cases below can pick real products.
-$raw = json_decode(file_get_contents(TEST_CATALOG . '?outlet=' . TEST_OUTLET . '&limit=100'), true);
+$raw = json_decode(wp_remote_retrieve_body(wp_remote_get(TEST_CATALOG . '?outlet=' . TEST_OUTLET . '&limit=100')), true);
+if (empty($raw['products'])) { echo "FEIL ingen vareliste å teste mot\n"; exit(1); }
 $all = $raw['products'];
 $find = function ($f) use ($all) { foreach ($all as $p) if ($f($p)) return $p; return null; };
 
@@ -113,6 +141,15 @@ if ($sold) {
     check('Utsolgt: «Utsolgt nå», grått bilde og «Se varen» i stedet for kjøp', strpos($h, 'Utsolgt nå') !== false && strpos($h, 'is-sold-out') !== false && strpos($h, 'Se varen') !== false && strpos($h, 'Kjøp i Odelsarv') === false, $h);
 } else {
     echo "INFO ingen utsolgt vare i testutsalget nå\n";
+}
+
+if (!LIVE) {
+    // The fixture has one of each kind, so none of the cases above may be skipped.
+    check('Eksempeldata dekker spør først, booking, varianter og utsolgt', $ask && $book && $from && $sold);
+    $h = odelsarv_shortcode(array('utsalg' => TEST_OUTLET, 'antall' => 100));
+    check('Løsvekt vises per kg', strpos($h, '42 kr/kg') !== false);
+    check('Vare som bare selges på stedet får beskjed om det', strpos($h, 'Selges bare på stedet') !== false);
+    check('Varenavn blir vist som tekst', strpos($h, 'Brokkoli &amp; blomkål') !== false);
 }
 
 $h = odelsarv_shortcode(array('utsalg' => TEST_OUTLET, 'knapp' => '<script>alert(1)</script>'));
