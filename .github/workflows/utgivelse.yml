@@ -1,0 +1,31 @@
+name: Utgivelse
+
+# En tagg som v0.1.3 lager en utgivelse på GitHub med zip-filen.
+# Bonden får den først når zip-filen er lagt inn i odelsarv-app, se README.md.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  utgi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "7.4"
+          coverage: none
+      - name: Taggen er lik versjonen
+        run: bin/check-version.sh "$GITHUB_REF_NAME"
+      - name: Tester
+        run: php tests/run.php
+      - name: Zip
+        run: bin/build.sh
+      - name: Utgivelse på GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/odelsarv-wordpress.zip --verify-tag --generate-notes

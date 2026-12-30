@@ -1,0 +1,23 @@
+/* Odelsarv: arver skrift og farger fra temaet. Kan overstyres med variablene under. */
+.odelsarv {
+  --odelsarv-accent: #3B6844;
+  --odelsarv-accent-text: #ffffff;
+  --odelsarv-card: rgba(255, 255, 255, 0.6);
+  --odelsarv-line: rgba(0, 0, 0, 0.1);
+  font-family: inherit;
+  color: inherit;
+}
+.odelsarv--grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+.odelsarv--one { max-width: 320px; }
+.odelsarv-card { display: flex; flex-direction: column; border: 1px solid var(--odelsarv-line); border-radius: 12px; overflow: hidden; background: var(--odelsarv-card); }
+.odelsarv-card__image { display: block; aspect-ratio: 4 / 3; overflow: hidden; }
+.odelsarv-card__image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.odelsarv-card__body { display: flex; flex-direction: column; gap: 6px; padding: 12px; flex: 1; }
+.odelsarv-card__name { font-size: 1.05em; line-height: 1.25; margin: 0; }
+.odelsarv-card__price { margin: 0; font-weight: 600; }
+.odelsarv-card__note { margin: 0; font-size: 0.9em; opacity: 0.8; }
+.odelsarv-card.is-sold-out .odelsarv-card__image img { filter: grayscale(0.6); opacity: 0.8; }
+.odelsarv-button { display: inline-block; margin-top: auto; padding: 10px 14px; border-radius: 8px; background: var(--odelsarv-accent); color: var(--odelsarv-accent-text) !important; text-decoration: none !important; text-align: center; font-weight: 600; }
+.odelsarv-button:hover, .odelsarv-button:focus { filter: brightness(1.08); }
+.odelsarv__all { margin-top: 12px; }
+.odelsarv-empty { opacity: 0.8; }

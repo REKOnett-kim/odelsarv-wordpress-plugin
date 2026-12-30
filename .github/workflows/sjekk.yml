@@ -1,0 +1,43 @@
+name: Sjekk
+
+# Kjøres på hver PR og hver push til main. Rører ikke Odelsarv sine servere.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        # 7.4 er den eldste versjonen utvidelsen lover å virke på.
+        php: ["7.4", "8.3", "8.4"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - name: Syntaks
+        run: find odelsarv tests -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Tester
+        run: php tests/run.php
+
+  bygg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Versjon og zip
+        run: bin/build.sh
+      - uses: actions/upload-artifact@v6
+        with:
+          name: odelsarv-wordpress
+          path: dist/odelsarv-wordpress.zip
+          if-no-files-found: error

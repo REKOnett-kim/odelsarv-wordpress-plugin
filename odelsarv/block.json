@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "odelsarv/varer",
+  "title": "Odelsarv varer",
+  "category": "widgets",
+  "icon": "store",
+  "description": "Varene fra utsalget ditt i Odelsarv, alltid oppdatert.",
+  "keywords": ["odelsarv", "gård", "butikk", "varer"],
+  "textdomain": "odelsarv",
+  "attributes": {
+    "outlet": { "type": "string", "default": "" },
+    "product": { "type": "string", "default": "" },
+    "category": { "type": "string", "default": "" },
+    "limit": { "type": "number", "default": 12 },
+    "button": { "type": "string", "default": "" }
+  },
+  "supports": { "html": false, "align": ["wide", "full"] }
+}
