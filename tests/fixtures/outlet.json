@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "farm": {
+    "id": "22222222-2222-4222-8222-222222222222",
+    "name": "Eksempelgård"
+  },
+  "outlet": {
+    "id": "11111111-1111-4111-8111-111111111111",
+    "name": "Løa på Eksempelgård",
+    "type": "gardsutsalg",
+    "place": "Eksempelbygda",
+    "image": null,
+    "url": "https://odelsarv-test.expo.app/customer/outlet/11111111-1111-4111-8111-111111111111"
+  },
+  "products": [
+    {
+      "id": "33333333-3333-4333-8333-000000000001",
+      "name": "Brokkoli & blomkål",
+      "description": "Eksempelvare",
+      "image": "https://example.com/bilde.jpg",
+      "images": [
+        "https://example.com/bilde.jpg"
+      ],
+      "unit": "stk",
+      "category": "gronnsaker",
+      "price": 63,
+      "perKg": false,
+      "fromPrice": false,
+      "priceOnRequest": false,
+      "askFirst": false,
+      "variants": [],
+      "soldOut": false,
+      "orderOnline": true,
+      "booking": false,
+      "url": "https://odelsarv-test.expo.app/customer/outlet/11111111-1111-4111-8111-111111111111?productId=33333333-3333-4333-8333-000000000001"
+    },
+    {
+      "id": "33333333-3333-4333-8333-000000000002",
+      "name": "Gulrøtter",
+      "description": "Eksempelvare",
+      "image": "https://example.com/bilde.jpg",
+      "images": [
+        "https://example.com/bilde.jpg"
+      ],
+      "unit": "stk",
+      "category": "gronnsaker",
+      "price": 42,
+      "perKg": true,
+      "fromPrice": false,
+      "priceOnRequest": false,
+      "askFirst": false,
+      "variants": [],
+      "soldOut": false,
+      "orderOnline": true,
+      "booking": false,
+      "url": "https://odelsarv-test.expo.app/customer/outlet/11111111-1111-4111-8111-111111111111?productId=33333333-3333-4333-8333-000000000002"
+    },
+    {
+      "id": "33333333-3333-4333-8333-000000000003",
+      "name": "Honning",
+      "description": "Eksempelvare",
+      "image": "https://example.com/bilde.jpg",
+      "images": [
+        "https://example.com/bilde.jpg"
+      ],
+      "unit": "stk",
+      "category": "honning",
+      "price": 60,
+      "perKg": false,
+      "fromPrice": true,
+      "priceOnRequest": false,
+      "askFirst": false,
+      "variants": [
+        {
+          "id": "v1",
+          "name": "250 g",
+          "price": 60,
+          "perKg": false,
+          "soldOut": false
+        },
+        {
+          "id": "v2",
+          "name": "500 g",
+          "price": 110,
+          "perKg": false,
+          "soldOut": false
+        }
+      ],
+      "soldOut": false,
+      "orderOnline": true,
+      "booking": false,
+      "url": "https://odelsarv-test.expo.app/customer/outlet/11111111-1111-4111-8111-111111111111?productId=33333333-3333-4333-8333-000000000003"
+    },
+    {
+      "id": "33333333-3333-4333-8333-000000000004",
+      "name": "Selskap på låven",
+      "description": "Eksempelvare",
+      "image": null,
+      "images": [],
+      "unit": "stk",
+      "category": "opplevelser",
+      "price": null,
+      "perKg": false,
+      "fromPrice": false,
+      "priceOnRequest": true,
+      "askFirst": true,
+      "variants": [],
+      "soldOut": false,
+      "orderOnline": true,
+      "booking": false,
+      "url": "https://odelsarv-test.expo.app/customer/outlet/11111111-1111-4111-8111-111111111111?productId=33333333-3333-4333-8333-000000000004"
+    },
+    {
+      "id": "33333333-3333-4333-8333-000000000005",
+      "name": "Gårdsbesøk",
+      "description": "Eksempelvare",
+      "image": "https://example.com/bilde.jpg",
+      "images": [
+        "https://example.com/bilde.jpg"
+      ],
+      "unit": "person",
+      "category": "opplevelser",
+      "price": 150,
+      "perKg": false,
+      "fromPrice": false,
+      "priceOnRequest": false,
+      "askFirst": false,
+      "variants": [],
+      "soldOut": false,
+      "orderOnline": true,
+      "booking": true,
+      "url": "https://odelsarv-test.expo.app/customer/outlet/11111111-1111-4111-8111-111111111111?productId=33333333-3333-4333-8333-000000000005"
+    },
+    {
+      "id": "33333333-3333-4333-8333-000000000006",
+      "name": "Rundstykker",
+      "description": "Eksempelvare",
+      "image": "https://example.com/bilde.jpg",
+      "images": [
+        "https://example.com/bilde.jpg"
+      ],
+      "unit": "stk",
+      "category": "bakst",
+      "price": 25,
+      "perKg": false,
+      "fromPrice": false,
+      "priceOnRequest": false,
+      "askFirst": false,
+      "variants": [],
+      "soldOut": false,
+      "orderOnline": false,
+      "booking": false,
+      "url": "https://odelsarv-test.expo.app/customer/outlet/11111111-1111-4111-8111-111111111111?productId=33333333-3333-4333-8333-000000000006"
+    },
+    {
+      "id": "33333333-3333-4333-8333-000000000007",
+      "name": "Egg",
+      "description": "Eksempelvare",
+      "image": "https://example.com/bilde.jpg",
+      "images": [
+        "https://example.com/bilde.jpg"
+      ],
+      "unit": "pakke",
+      "category": "egg",
+      "price": 79,
+      "perKg": false,
+      "fromPrice": false,
+      "priceOnRequest": false,
+      "askFirst": false,
+      "variants": [],
+      "soldOut": true,
+      "orderOnline": true,
+      "booking": false,
+      "url": "https://odelsarv-test.expo.app/customer/outlet/11111111-1111-4111-8111-111111111111?productId=33333333-3333-4333-8333-000000000007"
+    }
+  ]
+}
